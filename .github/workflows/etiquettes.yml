@@ -1,0 +1,34 @@
+# Adds a language label (lang:de, lang:ru...) to issues opened with a form, from the "Language" field.
+name: Labels
+
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  issues: write
+
+jobs:
+  label:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Label from the Language field
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BODY: ${{ github.event.issue.body }}
+          NUMBER: ${{ github.event.issue.number }}
+          REPO: ${{ github.repository }}
+        run: |
+          lang=$(printf '%s\n' "$BODY" | awk '/^### Language/{found=1; next} found && NF {print; exit}')
+          # Free text since the link fills it: also accept the client code (frFR...) and any case.
+          lang=$(printf '%s' "$lang" | tr '[:upper:]' '[:lower:]')
+          case "$lang" in
+            *french*|*frfr*)                 label="lang:fr" ;;
+            *english*|*enus*|*engb*)         label="lang:en" ;;
+            *german*|*dede*)                 label="lang:de" ;;
+            *spanish*|*eses*|*esmx*)         label="lang:es" ;;
+            *russian*|*ruru*)                label="lang:ru" ;;
+            *) echo "No language in the issue."; exit 0 ;;
+          esac
+          gh label create "$label" --repo "$REPO" --color 1d76db --force
+          gh issue edit "$NUMBER" --repo "$REPO" --add-label "$label"

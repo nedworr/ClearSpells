@@ -1,0 +1,41 @@
+# Push a tag like v1.0.0 (same as "## Version" in the .toc): builds ClearSpells-v1.0.0.zip, ready to unzip
+# in Interface\AddOns, and attaches it to a GitHub release. The zip holds the files listed in the .toc,
+# the Media folder (textures), plus README and LICENSE.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Same version in the tag and the .toc
+        run: |
+          toc=$(grep -m1 '^## Version:' ClearSpells.toc | tr -d '\r' | sed 's/^## Version: *//')
+          if [ "v$toc" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME but the .toc says $toc"
+            exit 1
+          fi
+
+      - name: Build the zip
+        run: |
+          mkdir -p build/ClearSpells
+          files=$(tr -d '\r' < ClearSpells.toc | grep -v '^#' | grep -v '^ *$' | sed 's|[\]|/|g')
+          for f in ClearSpells.toc README.md LICENSE $files Media/*; do
+            mkdir -p "build/ClearSpells/$(dirname "$f")"
+            cp "$f" "build/ClearSpells/$f"
+          done
+          cd build && zip -r -q "../ClearSpells-$GITHUB_REF_NAME.zip" ClearSpells
+          unzip -l "../ClearSpells-$GITHUB_REF_NAME.zip"
+
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" "ClearSpells-$GITHUB_REF_NAME.zip" --title "$GITHUB_REF_NAME" --generate-notes

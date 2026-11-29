@@ -1,0 +1,45 @@
+name: Spell not translated
+description: A spell, talent or item still shows the long game text.
+title: "[Missing] "
+labels: [missing spell]
+body:
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: "The language of your game client: French (frFR), English (enUS / enGB), German (deDE), Spanish (esES / esMX) or Russian (ruRU)."
+      placeholder: French (frFR)
+    validations:
+      required: true
+  - type: input
+    id: spell
+    attributes:
+      label: Spell
+      description: Name and rank as shown in the game (and the spell ID if you know it).
+      placeholder: "Arcane Explosion, rank 2"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      placeholder: "1.0.0"
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you see it?
+      options:
+        - Spellbook or action bar
+        - Talents
+        - Item, food, potion or profession
+        - Somewhere else
+  - type: textarea
+    id: original
+    attributes:
+      label: Game text
+      description: The original description, copied or as a screenshot.
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything else (optional).

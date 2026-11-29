@@ -1,0 +1,69 @@
+name: Wrong translation
+description: A spell tooltip is wrong, unclear or badly written (any language).
+title: "[Translation] "
+labels: [translation]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! Hold **Shift** on the tooltip to see the original game text, it helps to compare.
+        Tip: the **ClearSpells minimap button** in the game fills this form for you.
+  - type: input
+    id: language
+    attributes:
+      label: Language
+      description: "The language of your game client: French (frFR), English (enUS / enGB), German (deDE), Spanish (esES / esMX) or Russian (ruRU)."
+      placeholder: French (frFR)
+    validations:
+      required: true
+  - type: input
+    id: spell
+    attributes:
+      label: Spell
+      description: Spell name as shown in the game, and the rank if it has one. The spell ID is welcome if you know it.
+      placeholder: "Frostbolt, rank 3"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Addon version
+      placeholder: "1.0.0"
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      multiple: true
+      options:
+        - Wrong numbers
+        - Wrong meaning (the spell does not do that)
+        - Hard to read or too long
+        - Spelling or grammar
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: shown
+    attributes:
+      label: What the addon shows
+      description: Copy the text, or describe it.
+  - type: textarea
+    id: game
+    attributes:
+      label: Game text
+      description: The original description (hold Shift on the tooltip).
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What is wrong, in your own words.
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Proposed text
+      description: How it should read, if you have an idea. Short sentences, no "you", the spell's effect first.
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot (optional)
+      description: Drag and drop an image here.

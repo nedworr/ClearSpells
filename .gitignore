@@ -1,0 +1,19 @@
+.idea/
+*.bak
+build/
+
+# Local tools and secrets: never commit
+.mcp.json
+.claude/
+.vscode/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa*
+*secret*
+*credential*
+*token*
+

@@ -1,0 +1,41 @@
+## Interface: 16001
+## Title: |cff66ccffClearSpells|r
+## Notes: Short, clear spell tooltips: the goal first, short lines, numbers in colour.
+## Notes-deDE: Kurze, klare Zauber-Tooltips: das Ziel zuerst, kurze Zeilen, Zahlen in Farbe.
+## Notes-esES: Descripciones de hechizos cortas y claras: el objetivo primero, líneas cortas, cifras en color.
+## Notes-ruRU: Короткие и понятные подсказки заклинаний: сначала цель, короткие строки, цифры в цвете.
+## Notes-frFR: Infobulles des sorts courtes et claires : le but d'abord, des lignes courtes, les chiffres en couleur.
+## Version: 1.0.0
+## SavedVariables: ClearSpellsDB
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+
+# Cœur : espace de noms, langue
+Core\Namespace.lua
+Core\Locale.lua
+
+# Modèle : texte et traductions (Lua pur)
+Model\Numbers.lua
+Model\Entries.lua
+Model\Report.lua
+
+# Traductions (une seule se charge : celle de la langue du jeu)
+Data\Spells_deDE.lua
+Data\Spells_enUS.lua
+Data\Spells_esES.lua
+Data\Spells_frFR.lua
+Data\Spells_ruRU.lua
+
+# Infobulle : lire, afficher, cacher, brancher
+Tooltip\Description.lua
+Tooltip\Render.lua
+Tooltip\Hide.lua
+Tooltip\Hook.lua
+
+# Interface
+UI\Report.lua
+UI\Minimap.lua
+UI\Options.lua
+UI\Commands.lua
+
+# Démarrage (en dernier)
+Core\Init.lua
