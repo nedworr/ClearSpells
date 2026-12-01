@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/clearspells_400.png" alt="ClearSpells logo" width="160"></p>
+<p align="center"><img src="https://raw.githubusercontent.com/nedworr/ClearSpells/main/docs/images/clearspells_400.png" alt="ClearSpells logo" width="160"></p>
 
 # ClearSpells
 
@@ -9,7 +9,7 @@ Designed with ADHD players in mind, it helps anyone tired of reading walls of te
 
 | The game | ClearSpells |
 |:--------:|:-----------:|
-| <img src="docs/images/before.png" alt="Mage Armor, the game's tooltip: one long paragraph"> | <img src="docs/images/after.png" alt="Mage Armor with ClearSpells: two short lines, numbers in colour, a warning"> |
+| <img src="https://raw.githubusercontent.com/nedworr/ClearSpells/main/docs/images/before.png" alt="Mage Armor, the game's tooltip: one long paragraph"> | <img src="https://raw.githubusercontent.com/nedworr/ClearSpells/main/docs/images/after.png" alt="Mage Armor with ClearSpells: two short lines, numbers in colour, a warning"> |
 
 <sub>Mage Armor, rank 1. Hold Shift to switch between the two.</sub>
 
@@ -74,4 +74,4 @@ A tooltip is wrong, unclear or badly written in your language? Native speakers a
 
 ## License
 
-[MIT](LICENSE) © Nedwor
+[MIT](https://github.com/nedworr/ClearSpells/blob/main/LICENSE) © Nedwor
