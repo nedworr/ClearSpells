@@ -20,8 +20,10 @@ function ns.SafeCall(fn, ...)
 end
 
 -- Couleur des descriptions de sort (jaune). Les lignes blanches sont l'en-tête (incantation, coût...).
+-- En combat, la couleur entière peut être secrète : la lire (c.r) provoquerait une erreur.
 function ns.IsDescriptionColor(c)
-	if not (c and ns.Usable(c.r) and ns.Usable(c.g) and ns.Usable(c.b)) then return false end
+	if not (ns.Usable(c) and type(c) == "table") then return false end
+	if not (ns.Usable(c.r) and ns.Usable(c.g) and ns.Usable(c.b)) then return false end
 	return type(c.r) == "number" and c.r > 0.95 and math.abs(c.g - 0.82) < 0.05 and c.b < 0.1
 end
 
