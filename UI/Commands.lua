@@ -33,6 +33,7 @@ local function OnSlash(input)
 	local cmd = strtrim(input or ""):match("^(%S*)")
 	local action = ACTIONS[(cmd or ""):lower()] or Help
 	action()
+	ns.Options.Refresh()  -- panneau ouvert : ses cases suivent la commande
 end
 
 function Commands.Init()

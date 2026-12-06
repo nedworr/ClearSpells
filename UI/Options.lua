@@ -12,6 +12,15 @@ local CHECKS = {
 	{ "showMinimap", "OPT_MINIMAP" },
 }
 
+local buttons, labels = {}, {}
+
+-- Une case qui ne ferait rien est grisée : tout l'addon coupé, ou le rappel Maj en mode « ajouter ».
+local function Active(key)
+	if key == "replace" then return ns.db.enabled end
+	if key == "showHint" then return ns.db.enabled and ns.db.mode == "replace" end
+	return true
+end
+
 local function Get(key)
 	if key == "replace" then return ns.db.mode == "replace" end
 	return ns.db[key]
@@ -24,6 +33,17 @@ local function Set(key, value)
 		ns.db[key] = value
 	end
 	if key == "showMinimap" then ns.Minimap.Refresh() end
+	O.Refresh()
+end
+
+-- Cases cochées et grisées selon les réglages (aussi après /cs on, off, mode).
+function O.Refresh()
+	for key, button in pairs(buttons) do
+		local on = Active(key) and true or false
+		button:SetChecked(Get(key))
+		button:SetEnabled(on)
+		labels[key]:SetFontObject(on and "GameFontHighlight" or "GameFontDisable")
+	end
 end
 
 function O.Init()
@@ -39,7 +59,6 @@ function O.Init()
 	subtitle:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -8)
 	subtitle:SetText(L.OPT_SUBTITLE)
 
-	local buttons = {}
 	for i, check in ipairs(CHECKS) do
 		local key, label = check[1], check[2]
 		local button = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
@@ -48,7 +67,7 @@ function O.Init()
 		text:SetPoint("LEFT", button, "RIGHT", 4, 0)
 		text:SetText(L[label])
 		button:SetScript("OnClick", function(self) Set(key, self:GetChecked() and true or false) end)
-		buttons[key] = button
+		buttons[key], labels[key] = button, text
 	end
 
 	local report = CreateFrame("Button", nil, panel, "UIPanelButtonTemplate")
@@ -57,9 +76,7 @@ function O.Init()
 	report:SetText(L.REPORT_TITLE)
 	report:SetScript("OnClick", function() ns.ReportFrame.Open() end)
 
-	panel:SetScript("OnShow", function()
-		for key, button in pairs(buttons) do button:SetChecked(Get(key)) end
-	end)
+	panel:SetScript("OnShow", O.Refresh)
 
 	O.category = Settings.RegisterCanvasLayoutCategory(panel, ns.name)
 	Settings.RegisterAddOnCategory(O.category)

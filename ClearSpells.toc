@@ -5,7 +5,7 @@
 ## Notes-esES: Descripciones de hechizos cortas y claras: el objetivo primero, líneas cortas, cifras en color.
 ## Notes-ruRU: Короткие и понятные подсказки заклинаний: сначала цель, короткие строки, цифры в цвете.
 ## Notes-frFR: Infobulles des sorts courtes et claires : le but d'abord, des lignes courtes, les chiffres en couleur.
-## Version: 1.0.2
+## Version: 1.0.3
 ## SavedVariables: ClearSpellsDB
 ## IconTexture: Interface\Icons\INV_Misc_Book_09
 
