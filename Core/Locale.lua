@@ -195,7 +195,7 @@ ns.L = L
 ---------------------------------------------------------------------------
 -- Règles d'écriture des traductions (utilisées par Model/Entries)
 ---------------------------------------------------------------------------
--- lasts   : durée ajoutée au but, « Infliger 10 dégâts (dure 8 s) ».
+-- lasts   : durée ajoutée au but, « Inflige 10 dégâts (dure 8 s) ».
 -- replace : retouches après remplacement des {n} (motifs Lua).
 local RULES = {}
 

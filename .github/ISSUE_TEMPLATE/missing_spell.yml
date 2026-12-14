@@ -23,7 +23,7 @@ body:
     id: version
     attributes:
       label: Addon version
-      placeholder: "1.0.3"
+      placeholder: "1.0.4"
   - type: dropdown
     id: where
     attributes:
